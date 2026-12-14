@@ -194,6 +194,7 @@ cloud-security-lab/
 └── docs/
     ├── implementation-notes/
     └── lessons-learned/
+```
 ## Security Design Principles
 
 FortressCloud is designed around enterprise cloud security principles including:
