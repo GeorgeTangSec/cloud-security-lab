@@ -2,20 +2,23 @@
 
 Hands-on cloud security engineering portfolio focused on designing, deploying, securing, monitoring, and automating enterprise AWS environments.
 
-This repository documents practical cloud security work across Linux, Git, AWS Organizations, IAM, Terraform, networking, centralized logging, threat detection, incident response, DevSecOps, Kubernetes, and AI-assisted security operations.
+This repository will document hands-on cloud security work across Linux, Git, AWS Organizations, IAM, Terraform, networking, centralized logging, threat detection, incident response, DevSecOps, Kubernetes, and AI-assisted security operations, as each component is built and validated. Today it contains the FortressCloud target architecture and the repository structure for the evidence that will follow.
 
 ## Flagship Project
 
 ### FortressCloud — Enterprise AWS Multi-Account Security Foundation
 
-FortressCloud is an enterprise-style AWS security architecture built across 7 Organizational Units and 16 AWS accounts.
+FortressCloud is an enterprise-style AWS security architecture **designed** across 7 Organizational Units and 16 AWS accounts.
 
-The environment is designed to demonstrate centralized governance, separation of duties, security monitoring, logging, network isolation, policy enforcement, infrastructure as code, and scalable cloud-security operations.
+> **Status: Design stage.** The account structure, controls and technology stack described here are the **designed target architecture**. No infrastructure or security control is presented as implemented until its evidence (Terraform, screenshots, test results) is published in this repository.
+
+The target design is intended to demonstrate centralized governance, separation of duties, security monitoring, logging, network isolation, policy enforcement, infrastructure as code, and scalable cloud-security operations.
+
 ## Enterprise Architecture Scope
 
 FortressCloud is designed as a multi-account AWS environment that separates security, infrastructure, production, non-production, testing, and isolated workloads.
 
-The environment includes:
+The target architecture includes:
 
 - 1 AWS Organizations Management Account
 - 7 Organizational Units (OUs)
@@ -27,7 +30,8 @@ The environment includes:
 - Production and non-production workload separation
 - Service Control Policy (SCP) testing
 - Quarantine capability for suspended or compromised accounts
-## AWS Organization Structure
+
+## AWS Organization Structure (designed)
 
 | Location | AWS Account | Purpose |
 |---|---|---|
@@ -47,11 +51,24 @@ The environment includes:
 | Sandbox OU | Sandbox Account | Controlled experimentation and learning |
 | Policy-Staging OU | SCP Testing Account | Tests Service Control Policies before wider deployment |
 | Suspended OU | Quarantine Account | Isolates suspended, compromised, or restricted accounts |
+
 ## Project Status
 
-**Status:** In Progress
+**Status:** Design stage
 
-FortressCloud is being built incrementally as a hands-on enterprise cloud security lab.
+FortressCloud will be built incrementally as a hands-on enterprise cloud security lab. No implementation evidence has been published yet.
+
+| Component | Designed | Implementation evidence published | Validated |
+|---|---|---|---|
+| AWS Organizations, OUs and accounts | ✅ | ⬜ Not yet | ⬜ |
+| IAM Identity Center, permission sets and MFA | ✅ | ⬜ Not yet | ⬜ |
+| Service Control Policies | ✅ | ⬜ Not yet | ⬜ |
+| Centralized CloudTrail logging and log archive | ✅ | ⬜ Not yet | ⬜ |
+| Security Hub, GuardDuty and AWS Config | ✅ | ⬜ Not yet | ⬜ |
+| Network segmentation (VPC) | ✅ | ⬜ Not yet | ⬜ |
+| Terraform infrastructure as code | ✅ | ⬜ Not yet | ⬜ |
+
+This table changes only when evidence is committed.
 
 The organizational structure above represents the target architecture. As each component is deployed, this repository will be updated with:
 
@@ -62,6 +79,7 @@ The organizational structure above represents the target architecture. As each c
 - Testing results
 - Validation outputs
 - Lessons learned
+
 ## Business Problem
 
 Large organizations often operate many AWS accounts across development, production, security, networking, and shared-service environments.
@@ -91,6 +109,7 @@ Key objectives include:
 - Deploy infrastructure using Terraform
 - Validate security controls through testing and evidence
 - Create a foundation for future threat detection, vulnerability management, DevSecOps, and AI-assisted security projects
+
 ## Planned Technology Stack
 
 ### AWS Governance, Identity & SSO
@@ -136,6 +155,7 @@ Key objectives include:
 - Python
 - AWS CLI
 - GitHub Actions
+
 ## Architecture & Evidence
 
 FortressCloud will include professional architecture documentation and implementation evidence for each major component.
@@ -160,6 +180,7 @@ FortressCloud will include professional architecture documentation and implement
 - SCP testing and validation
 - Cross-account security monitoring
 - Network and VPC configuration evidence
+
 ## Repository Structure
 
 ```text
@@ -195,6 +216,7 @@ cloud-security-lab/
     ├── implementation-notes/
     └── lessons-learned/
 ```
+
 ## Security Design Principles
 
 FortressCloud is designed around enterprise cloud security principles including:
@@ -211,19 +233,30 @@ FortressCloud is designed around enterprise cloud security principles including:
 - Continuous security validation
 - Policy-based governance
 - Human approval for high-impact security actions
+
 ## Cloud Security Portfolio Roadmap
 
-This repository will evolve through four connected enterprise cloud security projects.
+This repository will evolve through four connected enterprise cloud security projects. FortressCloud is in the design stage; SentinelAI, CloudRiskAI and SecureSphere are planned. None is complete. They support, and are scheduled by, my 2027 Cloud & AI Security Engineering program (January–August 2027).
 
-### 1. FortressCloud — Enterprise AWS Security Foundation
+### 1. FortressCloud — Enterprise AWS Security Foundation (Design stage)
 Build the multi-account AWS organization, identity model, networking, governance, centralized logging, security controls, and Terraform foundation.
 
-### 2. SentinelAI — Threat Detection & Incident Response
+### 2. SentinelAI — Threat Detection & Incident Response (Planned)
 Build centralized security monitoring, SIEM workflows, automated detection, investigation, incident response, and AI-assisted security operations across the AWS organization.
 
-### 3. CloudRiskAI — Vulnerability & Exposure Management
+### 3. CloudRiskAI — Vulnerability & Exposure Management (Planned)
 Build organization-wide vulnerability management, attack-path analysis, exposure assessment, risk prioritization, and AI-assisted remediation guidance.
 
-### 4. SecureSphere — EKS DevSecOps & Container Security
+### 4. SecureSphere — EKS DevSecOps & Container Security (Planned)
 Deploy and secure containerized workloads using Docker, Kubernetes, Amazon EKS, CI/CD security controls, runtime monitoring, and software supply-chain protections.
 
+### Alignment with the 2027 program
+
+| Portfolio project | 2027 enterprise project | Status | Planned |
+|---|---|---|---|
+| FortressCloud | 02: Secure multi-cloud landing zone (AWS foundation) | Design stage | Feb 2027 |
+| SentinelAI | 03: Multi-cloud SOC (detection and incident response) | Planned | Mar 2027 |
+| CloudRiskAI | 03: Multi-cloud SOC (posture and exposure management) | Planned | Mar 2027 |
+| SecureSphere | 04: Secure pipeline and AI prototype (containers, CI/CD, supply chain) | Planned | Apr 2027 |
+
+Each project gets evidence-backed documentation when it is completed and validated.
